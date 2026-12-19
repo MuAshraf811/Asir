@@ -527,7 +527,7 @@ function syncDraft(){document.querySelectorAll('#bCols input[data-i]').forEach(e
 
 /* ---------- reference sections (RTU / VT / door) ---------- */
 const KB=window.KB||{rtu:[],vt:[],door:[],doorDetail:[]};
-const imgSrc=id=>(window.__IMG&&window.__IMG[id])||('img/'+id+'.jpg');
+const imgSrc=id=>(window.__IMG&&window.__IMG[id])||(id+'.jpg');
 const eqOf=(mfrs,kind)=>all.filter(r=>mfrs.includes(r.mfr)&&(!kind||r.kind===kind));
 function showEq(mfrs,kind,name){const ids=new Set(eqOf(mfrs,kind).map(r=>r.id));if(!ids.size)return toast('لا توجد معدات مطابقة في المنصة');fileSet=ids;fileInfo={name,miss:[]};st.shown=100;go('#home')}
 const linkBtn=(mfrs,kind,name)=>eqOf(mfrs,kind).length?`<button class="golink" data-eq="${esc(mfrs.join(','))}" data-kind="${esc(kind||'')}" data-name="${esc(name)}">عرض المعدات في المنصة ←</button>`:'';
